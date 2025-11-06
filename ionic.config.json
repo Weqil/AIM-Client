@@ -1,0 +1,7 @@
+{
+  "name": "AIM-Client",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
