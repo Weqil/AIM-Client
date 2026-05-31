@@ -1,0 +1,10 @@
+.content-wrapper{
+  background-image: var(--knight-background);
+  background-position: top;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+ion-content{
+  overflow: hidden;
+}

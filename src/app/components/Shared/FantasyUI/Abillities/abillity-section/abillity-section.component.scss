@@ -1,0 +1,87 @@
+.abillity-section{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.abillity-section__image{
+  min-width: 8rem;
+  max-width: 8rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.abillity-section__line{
+  min-width: 100%;
+  margin-right: -1.5rem;
+  height: 2px;
+  background-image: url('/assets/images/frames/blood-steel-texture.png');
+}
+.disabled{
+  position: absolute;
+  top: 1rem;
+  border-radius: 50%;
+  width: 6rem;
+  opacity: 0.5;
+  height: 6rem;
+  background-color: #666666;
+}
+.abillity-section__content{
+  position: relative;
+}
+.abillity-section__content__name{
+  display: flex;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  justify-content: center;
+  margin-top: -0.5rem;
+  align-items: center;
+}
+.abillity-section__content__name__text{
+  text-align: center;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.abillity-section__content__name__text__cost{
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.abillity-section__image__add{
+  position: absolute;
+  top: -1rem;
+  border-radius: 50%;
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  img{
+    filter: invert(79%) sepia(66%) saturate(3259%) hue-rotate(2deg) brightness(108%) contrast(104%)
+     }
+}
+.variants-section{
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+.abillity-section__image__add__delete{
+  // filter: invert(41%) sepia(47%) saturate(5279%) hue-rotate(1deg) brightness(106%) contrast(108%) !important;
+  filter: none !important;
+}
+.variant-section{
+  width: 2.5rem;
+  cursor: pointer;
+}
+.variants-container{
+  width: 100%;
+  display: flex;
+  position: absolute;
+  padding-top: 0.5rem;
+  align-items: center;
+  gap: 0.3rem;
+  justify-content: center;
+}

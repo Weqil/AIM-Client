@@ -1,0 +1,17 @@
+<ion-modal (didDismiss)="closeModal.emit(false)" [isOpen]="isOpen">
+  <ng-template>
+    <ion-content>
+      <ion-toolbar>
+        <ion-title>{{ titleModal }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeModal.emit(false)" fill="solid" color="primary">Закрыть</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+      <div class="ideals-grid">
+        @for (ideal of ideals; track ideal.name) {
+          <app-ideal-section (click)="selectIdeal.emit(ideal)" [ideal]="ideal" [redText]="redText"></app-ideal-section>
+        }
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

@@ -1,0 +1,20 @@
+@if (abillityBranch) {
+  <div class="abillity-branch">
+    <div class="abillity-branch__name--wrapper">
+      <app-rusty-frame>
+        <div class="abillity-branch__name">
+          <h3 class="abillity-branch__name__text">{{abillityBranch.name}}</h3>
+        </div>
+      </app-rusty-frame>
+    </div>
+    <div class="abillity-branch__abilities">
+      @for (ability of abillityBranch.abilities; track $index) {
+        @let canStudyValue = canStudy(ability,abillityBranch);
+        @let canDeleteValue = canDeleteAbillity(ability,abillityBranch);
+        <app-abillity-section (deleteAbillity)="deleteAbillity.emit($event)" (studyAbillity)="studyAbillity.emit($event)" [canStudy]="canStudyValue" [canDelete]="canDeleteValue" [ability]="ability"></app-abillity-section>
+      }
+    </div>
+
+  </div>
+
+}

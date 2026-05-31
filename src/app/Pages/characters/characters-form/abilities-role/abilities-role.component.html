@@ -1,0 +1,36 @@
+@if (role) {
+  <div class="user-static">
+    <div class="abillities-points">
+      <app-user-static-section
+        [countPoint]="freeAbillitiesPoints"
+        [maxPoint]="maxAbillitiesPoints"
+        [icon]="'/assets/images/icons/fire.svg'
+        ">
+
+      </app-user-static-section>
+    </div>
+    <div class="abillities-points">
+      <app-user-static-section
+      [countPoint]="freeOpPoints"
+      [maxPoint]="freeOpPoints"
+      title="Очки прик."
+      [icon]="'/assets/images/icons/op.svg'">
+    </app-user-static-section>
+    </div>
+    <div class="abillities-points">
+      <app-user-static-section
+      [countPoint]="freeOzPoints"
+      [maxPoint]="freeOzPoints"
+      title="Здоровье"
+      [icon]="'/assets/images/icons/heart.svg'">
+    </app-user-static-section>
+    </div>
+
+  </div>
+  <div class="abililties-branch-grid">
+    @for (branchAbillity of role.branchesOfAbilities; track $index) {
+      <app-abillity-branch (deleteAbillity)="deleteAbillity($event)" (studyAbillity)="studyAbillity($event)" [abillityBranch]="branchAbillity" [freeAbillitiesPoints]="freeAbillitiesPoints"></app-abillity-branch>
+    }
+  </div>
+
+}

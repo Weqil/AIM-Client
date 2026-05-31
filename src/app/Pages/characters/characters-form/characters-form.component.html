@@ -1,0 +1,141 @@
+<div mode="md" class="character-form-container main-container-wrapper">
+  <ion-segment mode="ios" [value]="selectedFormStep" (ionChange)="selectStep($event)">
+    @for (stepName of formSteps; track $index) {
+      <ion-segment-button color="primary" mode="ios" fill="solid" [contentId]="stepName" [value]="stepName">
+        <ion-label>{{stepName}}</ion-label>
+      </ion-segment-button>
+    }
+  </ion-segment>
+  <ion-segment-view>
+    <ion-segment-content id="Описание">
+      <div class="main-container">
+        <form [formGroup]="characterForm">
+          <div class="description-container">
+              <ion-item class="description-item" labelPlacement="floating" lines="none" >
+                <ion-input type="text" placeholder="Имя персонажа" formControlName="name">
+                </ion-input>
+              </ion-item>
+              <ion-item class="description-item" labelPlacement="floating" lines="none" >
+                <ion-input type="number" placeholder="Возраст" formControlName="age"></ion-input>
+              </ion-item>
+              <ion-radio-group class="gender-radio-group" value="Мужчина" formControlName="gender">
+                <div class="gender-item-container">
+                <ion-item class="gender-item" lines="none" >
+                  <ion-radio value="Мужчина">Мужчина</ion-radio>
+                </ion-item>
+                  <ion-item class="gender-item" lines="none" >
+                    <ion-radio value="Женщина">Женщина</ion-radio>
+                  </ion-item>
+                  <ion-item class="gender-item" lines="none" >
+                    <ion-radio value="Другое">Другое</ion-radio>
+                  </ion-item>
+                </div>
+              </ion-radio-group>
+
+              <div lines="none" class="description-appearance">
+                <ion-label>{{ allDescriptions.descriptionAppearance }}</ion-label>
+                <ion-item class="description-item description-textarea" labelPlacement="floating" lines="none" >
+                  <ion-textarea type="text" placeholder="Описание внешности персонажа" formControlName="descriptionAppearance"></ion-textarea>
+                </ion-item>
+              </div>
+
+              <div lines="none" class="description-appearance">
+                <ion-label>{{ allDescriptions.descriptionCloth }}</ion-label>
+
+                <ion-item class="description-item description-textarea" labelPlacement="floating" lines="none" >
+                  <ion-textarea type="text" placeholder="Описание одежды персонажа" formControlName="descriptionCloth"></ion-textarea>
+                </ion-item>
+              </div>
+
+              <div lines="none" class="description-appearance">
+                <ion-label>{{ allDescriptions.descriptionOrigin }}</ion-label>
+
+                <ion-item class="description-item description-textarea" labelPlacement="floating" lines="none" >
+                  <ion-textarea type="text" placeholder="Откуда родом ваш персонаж?" formControlName="descriptionOrigin"></ion-textarea>
+                </ion-item>
+              </div>
+
+              <div lines="none" class="description-appearance">
+                <ion-label>{{ allDescriptions.descriptionHistory }}</ion-label>
+
+                <ion-item class="description-item description-textarea" labelPlacement="floating" lines="none" >
+                  <ion-textarea type="text" placeholder="История персонажа" formControlName="descriptionHistory"></ion-textarea>
+                </ion-item>
+              </div>
+
+              <div class="description-appearance">
+                <ion-label>{{ allDescriptions.idealsDescription }}</ion-label>
+
+                <ion-item lines="none">
+                  <div>
+                    <div class="ideals-wrapper-content">
+                      <ion-title>Идеалы</ion-title>
+                      <ion-button fill="solid" color="tertiary" (click)="isOpenSelectIdeal = true" >Добавить идеал</ion-button>
+                    </div>
+                    @let currentIdeals = idealsArray;
+                    <div class="ideals-grid">
+                      @for (ideal of currentIdeals; track ideal.name) {
+                        <app-ideal-section [ideal]="ideal">
+                          <div class="delete-button-wrapper">
+                            <app-delete-button (delete)="deleteIdeal(ideal)"></app-delete-button>
+                          </div>
+                        </app-ideal-section>
+                    }
+                    </div>
+
+                  </div>
+                </ion-item>
+              </div>
+
+              <div class="description-appearance">
+                <ion-label>{{ allDescriptions.idealsDescription }}</ion-label>
+                <ion-item lines="none">
+                  <div>
+                    <div class="ideals-wrapper-content">
+                      <ion-title>Недостатки</ion-title>
+                      <ion-button fill="solid" color="secondary" (click)="isOpenSelectFlaw = true"> Добавить недостаток</ion-button>
+                    </div>
+                    @let currentFlaws = flawsArray;
+                    <div class="ideals-grid">
+                      @for (ideal of currentFlaws; track ideal.name) {
+                        <app-ideal-section [redText]="true" [ideal]="ideal">
+                          <div class="delete-button-wrapper">
+                            <app-delete-button (delete)="deleteFlaw(ideal)"></app-delete-button>
+                          </div>
+                        </app-ideal-section>
+                    }
+                    </div>
+                  </div>
+                </ion-item>
+              </div>
+          </div>
+          </form>
+          <app-select-ideal (selectIdeal)="selectIdeal($event)" [ideals]="ideals" [isOpen]="isOpenSelectIdeal" (closeModal)="isOpenSelectIdeal = $event"></app-select-ideal>
+          <app-select-ideal (selectIdeal)="selectFlaw($event)" [redText]="true" [ideals]="flaws" [isOpen]="isOpenSelectFlaw" (closeModal)="isOpenSelectFlaw = $event" titleModal="Выберите недостаток"></app-select-ideal>
+          <div class="next-button-wrapper">
+            <ion-button (click)="navigateStep()">Далее</ion-button>
+          </div>
+      </div>
+    </ion-segment-content>
+
+    <ion-segment-content id="Роль">
+      <div class="main-container">
+        <app-select-roles [selectedRole]="selectedRole" [roles]="roles" (selectRole)="selectRole($event)"></app-select-roles>
+        <div class="next-button-wrapper">
+          <ion-button (click)="navigateStep()">Далее</ion-button>
+        </div>
+      </div>
+
+    </ion-segment-content>
+    <ion-segment-content id="Навыки">
+      <app-abilities-role [role]="selectedRole" ></app-abilities-role>
+    </ion-segment-content>
+    <ion-segment-content id="Инвентарь">
+      <div class="main-container">
+      <app-inventory [inventoryItems]="inventoryItems"></app-inventory>
+      </div>
+    </ion-segment-content>
+
+  </ion-segment-view>
+
+</div>

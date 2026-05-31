@@ -1,0 +1,13 @@
+@if (inventoryItemsArray.length > 0) {
+<div class="inventory-container">
+  @for (item of inventoryItemsArray; track $index) {
+    <div [formGroup]="item" class="inventory-item">
+      <!-- <ion-input formControlName="name"></ion-input>
+      <ion-input formControlName="description"></ion-input>
+      <ion-input formControlName="type"></ion-input>
+      <ion-input formControlName="damage"></ion-input>
+      <ion-input formControlName="armor"></ion-input> -->
+    </div>
+  }
+</div>
+}

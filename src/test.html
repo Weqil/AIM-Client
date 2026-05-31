@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ветвистое дерево на SVG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Контейнер для дерева с SVG */
+        .tree-container {
+            position: relative;
+            min-height: 250px;
+        }
+
+        .tree-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .tree-svg line {
+            stroke: #333;
+            stroke-width: 2;
+        }
+
+        /* Узлы дерева */
+        .tree-nodes {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .tree-node {
+            background: #2196F3;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            position: relative;
+            min-width: 120px;
+            text-align: center;
+            margin: 0 20px;
+        }
+
+        /* Ветви */
+        .tree-branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-left: 0;
+        }
+
+        .tree-branch .tree-node {
+            margin: 0;
+        }
+
+        /* Стили для разных примеров */
+        .node-green {
+            background: #4CAF50;
+        }
+
+        .node-blue {
+            background: #2196F3;
+        }
+
+        .node-orange {
+            background: #FF9800;
+        }
+
+        .node-purple {
+            background: #9C27B0;
+        }
+
+        .node-pink {
+            background: #E91E63;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; margin-bottom: 40px; color: #333;">Горизонтальное ветвистое дерево на SVG</h1>
+
+    <!-- ПРИМЕР 1: Простое дерево -->
+    <div class="section">
+        <h2>Пример 1: Простое дерево</h2>
+        <div class="tree-container" id="tree1">
+            <svg class="tree-svg" id="svg1">
+                <!-- Линия от корня к первой ветви -->
+                <line x1="170" y1="125" x2="210" y2="125"></line>
+                <!-- Вертикальная линия для первой ветви -->
+                <line x1="210" y1="85" x2="210" y2="165"></line>
+                <!-- Горизонтальные линии к узлам первой ветви -->
+                <line x1="210" y1="85" x2="250" y2="85"></line>
+                <line x1="210" y1="165" x2="250" y2="165"></line>
+                <!-- Линия от корня ко второй ветви -->
+                <line x1="170" y1="125" x2="250" y2="125"></line>
+                <!-- Вертикальная линия для второй ветви -->
+                <line x1="250" y1="105" x2="250" y2="145"></line>
+                <!-- Горизонтальные линии к узлам второй ветви -->
+                <line x1="250" y1="105" x2="290" y2="105"></line>
+                <line x1="250" y1="145" x2="290" y2="145"></line>
+            </svg>
+            <div class="tree-nodes">
+                <div class="tree-node node-green">Корень</div>
+                <div class="tree-branch">
+                    <div class="tree-node node-green">Ветвь 1</div>
+                    <div class="tree-node node-green">Ветвь 2</div>
+                </div>
+                <div class="tree-branch">
+                    <div class="tree-node node-green">Ветвь 3</div>
+                    <div class="tree-node node-green">Ветвь 4</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРИМЕР 2: Сложное дерево -->
+    <div class="section">
+        <h2>Пример 2: Сложное дерево</h2>
+        <div class="tree-container" id="tree2" style="min-height: 300px;">
+            <svg class="tree-svg" id="svg2">
+                <!-- Линия от корня к первой ветви -->
+                <line x1="170" y1="150" x2="210" y2="150"></line>
+                <!-- Вертикальная линия для первой ветви -->
+                <line x1="210" y1="70" x2="210" y2="230"></line>
+                <!-- Горизонтальные линии к узлам первой ветви -->
+                <line x1="210" y1="70" x2="250" y2="70"></line>
+                <line x1="210" y1="150" x2="250" y2="150"></line>
+                <line x1="210" y1="230" x2="250" y2="230"></line>
+                <!-- Линия от корня ко второй ветви -->
+                <line x1="170" y1="150" x2="290" y2="150"></line>
+                <!-- Вертикальная линия для второй ветви -->
+                <line x1="290" y1="110" x2="290" y2="190"></line>
+                <!-- Горизонтальные линии к узлам второй ветви -->
+                <line x1="290" y1="110" x2="330" y2="110"></line>
+                <line x1="290" y1="150" x2="330" y2="150"></line>
+                <line x1="290" y1="190" x2="330" y2="190"></line>
+            </svg>
+            <div class="tree-nodes">
+                <div class="tree-node node-blue">Корень</div>
+                <div class="tree-branch">
+                    <div class="tree-node node-blue">Ветвь A</div>
+                    <div class="tree-node node-blue">Ветвь B</div>
+                    <div class="tree-node node-blue">Ветвь C</div>
+                </div>
+                <div class="tree-branch">
+                    <div class="tree-node node-blue">Ветвь D</div>
+                    <div class="tree-node node-blue">Ветвь E</div>
+                    <div class="tree-node node-blue">Ветвь F</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРИМЕР 3: Многоуровневое дерево -->
+    <div class="section">
+        <h2>Пример 3: Многоуровневое дерево</h2>
+        <div class="tree-container" id="tree3" style="min-height: 200px;">
+            <svg class="tree-svg" id="svg3">
+                <!-- Уровень 1 -> Уровень 2 -->
+                <line x1="170" y1="100" x2="210" y2="100"></line>
+                <line x1="210" y1="60" x2="210" y2="140"></line>
+                <line x1="210" y1="60" x2="250" y2="60"></line>
+                <line x1="210" y1="100" x2="250" y2="100"></line>
+                <line x1="210" y1="140" x2="250" y2="140"></line>
+                <!-- Уровень 2 -> Уровень 3 -->
+                <line x1="290" y1="60" x2="330" y2="60"></line>
+                <line x1="330" y1="40" x2="330" y2="80"></line>
+                <line x1="330" y1="40" x2="370" y2="40"></line>
+                <line x1="330" y1="60" x2="370" y2="60"></line>
+                <line x1="330" y1="80" x2="370" y2="80"></line>
+            </svg>
+            <div class="tree-nodes">
+                <div class="tree-node node-orange">Уровень 1</div>
+                <div class="tree-branch">
+                    <div class="tree-node node-orange">Уровень 2.1</div>
+                    <div class="tree-node node-orange">Уровень 2.2</div>
+                    <div class="tree-node node-orange">Уровень 2.3</div>
+                </div>
+                <div class="tree-branch">
+                    <div class="tree-node node-orange">Уровень 3.1</div>
+                    <div class="tree-node node-orange">Уровень 3.2</div>
+                    <div class="tree-node node-orange">Уровень 3.3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРИМЕР 4: Динамическое дерево с JavaScript -->
+    <div class="section">
+        <h2>Пример 4: Динамическое дерево (автоматическое вычисление линий)</h2>
+        <div class="tree-container" id="tree4" style="min-height: 250px;">
+            <svg class="tree-svg" id="svg4"></svg>
+            <div class="tree-nodes" id="nodes4">
+                <div class="tree-node node-purple" data-x="0" data-y="0">Корень</div>
+                <div class="tree-branch" data-x="1" data-y="0">
+                    <div class="tree-node node-purple" data-x="1" data-y="-1">Ветвь X</div>
+                    <div class="tree-node node-purple" data-x="1" data-y="0">Ветвь Y</div>
+                    <div class="tree-node node-purple" data-x="1" data-y="1">Ветвь Z</div>
+                </div>
+                <div class="tree-branch" data-x="2" data-y="0">
+                    <div class="tree-node node-purple" data-x="2" data-y="-1">Ветвь A</div>
+                    <div class="tree-node node-purple" data-x="2" data-y="1">Ветвь B</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="background: #e3f2fd; padding: 20px;">
+        <h2 style="color: #1976d2;">Преимущества SVG:</h2>
+        <ul style="line-height: 1.8; color: #333;">
+            <li><strong>Точное позиционирование</strong> - линии точно доходят до блоков</li>
+            <li><strong>Легко вычислять координаты</strong> - можно автоматически вычислять позиции</li>
+            <li><strong>Масштабируемость</strong> - SVG отлично масштабируется</li>
+            <li><strong>Гибкость</strong> - легко менять стили линий (цвет, толщина, пунктир)</li>
+            <li><strong>Производительность</strong> - SVG рендерится быстрее сложных CSS конструкций</li>
+        </ul>
+    </div>
+
+    <script>
+        // Функция для автоматического вычисления линий в примере 4
+        function drawTreeLines() {
+            const container = document.getElementById('tree4');
+            const svg = document.getElementById('svg4');
+            const nodes = document.querySelectorAll('#nodes4 .tree-node');
+            const branches = document.querySelectorAll('#nodes4 .tree-branch');
+
+            // Очищаем SVG
+            svg.innerHTML = '';
+
+            // Получаем позиции узлов
+            const rootNode = nodes[0];
+            const rootRect = rootNode.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+
+            const rootX = rootRect.right - containerRect.left;
+            const rootY = rootRect.top + rootRect.height / 2 - containerRect.top;
+
+            // Рисуем линии к каждой ветви
+            branches.forEach((branch, branchIndex) => {
+                const branchNodes = branch.querySelectorAll('.tree-node');
+                const firstNode = branchNodes[0];
+                const lastNode = branchNodes[branchNodes.length - 1];
+
+                const firstRect = firstNode.getBoundingClientRect();
+                const lastRect = lastNode.getBoundingClientRect();
+
+                const branchStartX = firstRect.left - containerRect.left;
+                const branchStartY = firstRect.top + firstRect.height / 2 - containerRect.top;
+                const branchEndY = lastRect.top + lastRect.height / 2 - containerRect.top;
+
+                const verticalLineX = branchStartX - 40;
+
+                // Горизонтальная линия от корня к вертикальной линии ветви
+                const line1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line1.setAttribute('x1', rootX);
+                line1.setAttribute('y1', rootY);
+                line1.setAttribute('x2', verticalLineX);
+                line1.setAttribute('y2', (branchStartY + branchEndY) / 2);
+                svg.appendChild(line1);
+
+                // Вертикальная линия ветви
+                const line2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line2.setAttribute('x1', verticalLineX);
+                line2.setAttribute('y1', branchStartY);
+                line2.setAttribute('x2', verticalLineX);
+                line2.setAttribute('y2', branchEndY);
+                svg.appendChild(line2);
+
+                // Горизонтальные линии к каждому узлу
+                branchNodes.forEach((node) => {
+                    const nodeRect = node.getBoundingClientRect();
+                    const nodeY = nodeRect.top + nodeRect.height / 2 - containerRect.top;
+
+                    const line3 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line3.setAttribute('x1', verticalLineX);
+                    line3.setAttribute('y1', nodeY);
+                    line3.setAttribute('x2', branchStartX);
+                    line3.setAttribute('y2', nodeY);
+                    svg.appendChild(line3);
+                });
+            });
+
+            // Обновляем размер SVG
+            svg.setAttribute('width', container.offsetWidth);
+            svg.setAttribute('height', container.offsetHeight);
+        }
+
+        // Вызываем при загрузке и изменении размера
+        window.addEventListener('load', drawTreeLines);
+        window.addEventListener('resize', drawTreeLines);
+    </script>
+</body>
+</html>

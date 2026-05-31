@@ -1,0 +1,18 @@
+.abillities-points-content{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.3rem;
+  padding-top: 1rem;
+}
+.abillities-points-content__text{
+  font-size: 18px;
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.abillities-points-content-img{
+  width: 1.5rem;
+}
+

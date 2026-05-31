@@ -1,0 +1,5 @@
+<div class="roles-grid">
+  @for (role of roles; track role.id) {
+    <app-role-section [selected]="role.id == selectedRole?.id" (click)="selectRole.emit(role)" [role]="role"></app-role-section>
+  }
+</div>

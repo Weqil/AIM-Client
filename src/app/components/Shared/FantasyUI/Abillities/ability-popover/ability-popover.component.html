@@ -1,0 +1,10 @@
+@if (show && ability) {
+  <div class="ability-popover">
+    <app-rusty-frame [title]="ability.name + ' (' + ability.cost + ' ОП)'" [withTitle]="true">
+      <div class="ability-popover__content">
+        {{ability.description}}
+      </div>
+    </app-rusty-frame>
+  </div>
+}
+

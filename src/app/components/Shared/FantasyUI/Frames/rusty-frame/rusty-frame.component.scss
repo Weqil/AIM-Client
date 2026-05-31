@@ -1,0 +1,42 @@
+.rusty-frame{
+  position: relative;
+  cursor: pointer;
+}
+.rusty-frame-border{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rusty-frame__content{
+  position: absolute;
+  width: 100%;
+  top: 0;
+  padding: 8%;
+  height: 100%;
+}
+.rusty-frame-title__text{
+  display: inline-block;
+  text-align: center;
+  margin: 0;
+  background-image: url('/assets/images/frames/blood-steel-texture.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  font-family: 'Montserrat';
+  position: absolute;
+  font-weight: 800;
+  font-size: 26px;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.rusty-frame-title{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+.rusty-frame-title__text{
+  margin-bottom: -3.3rem;
+}

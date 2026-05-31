@@ -1,0 +1,15 @@
+<div class="rusty-frame">
+  @if (withTitle) {
+    <div class="rusty-frame-title">
+      <h3 class="rusty-frame-title__text">{{title}}</h3>
+    </div>
+  }
+
+
+  <img class="rusty-frame-border" [src]="withTitle ? titleUrl : url" alt="">
+  <div class="rusty-frame__content">
+    <ng-content>
+
+    </ng-content>
+  </div>
+</div>

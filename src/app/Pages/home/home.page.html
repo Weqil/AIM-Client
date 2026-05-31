@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+
+  <ion-toolbar>
+      <ion-title>
+        AI MASTER
+      </ion-title>
+      <ion-buttons slot="end" class="header-actions">
+        <ion-button fill="solid" (click)="navigateInCharactersPage()">
+          Персонажи
+        <ion-icon slot="start" name="person-outline"></ion-icon>
+      </ion-button>
+      <ion-button class="new-game-button" color="primary" fill="solid">
+          Новая игра
+          <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+      </ion-button>
+      </ion-buttons>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+</ion-content>

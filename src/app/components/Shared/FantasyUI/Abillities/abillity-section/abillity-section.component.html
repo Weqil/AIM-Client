@@ -1,0 +1,42 @@
+@if (ability) {
+  <div class="abillity-section">
+    @if (showLine) {
+      <div class="abillity-section__line"></div>
+    }
+    <div class="abillity-section__content">
+      <!-- <div class="variants-section">
+        @for (variant of ability?.variants;  track $index) {
+          <div class="variant-section">
+            <img src="assets/images/abilities/abillity-section.svg" alt="abillity-section">
+          </div>
+        }
+      </div> -->
+
+    <div (click)="openPopover(ability)"  class="abillity-section__image">
+
+      <img  src="assets/images/abilities/abillity-section.svg" alt="abillity-section">
+      @if (canStudy || canDelete) {
+        <div (click)="ability?.study ? removeAbility() : studyAbility()" class="abillity-section__image__add">
+          <img *ngIf="canStudy" src="assets/images/icons/add.svg" alt="study">
+          <img *ngIf="canDelete"  class="abillity-section__image__add__delete" src="assets/images/icons/delete-second.svg" alt="study">
+        </div>
+      }
+
+      @if (!ability?.study) { <div (click)="(showPopover = true)" class="disabled"></div>}
+    </div>
+    <div class="abillity-section__content__name">
+      <div class="abillity-section__content__name__text">{{ability?.name}}
+      </div>
+    </div>
+    <div class="variants-container">
+      @for (variant of ability?.variants;  track $index) {
+        <div (click)="openPopover(variant)" class="variant-section">
+          <img src="assets/images/abilities/abillity-section.svg" alt="abillity-section">
+        </div>
+      }
+    </div>
+    </div>
+    <app-ability-popover [ability]="abillityInfo" [show]="showPopover"></app-ability-popover>
+  </div>
+
+}

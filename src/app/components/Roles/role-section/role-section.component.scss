@@ -1,0 +1,41 @@
+.role-section-container{
+  max-width: 400px;
+  background: #1b1b1b;
+  box-sizing: border-box;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  transition: 0.3s all;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  color: #ffffff;
+  border: 2px solid #494949;
+}
+.role-section-info{
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  flex: 1;
+  gap: 1.2rem;
+}
+.role-section-name{
+  text-align: center;
+  padding: 0.5rem;
+  text-transform: uppercase;
+  font-size: 1rem;
+  background-color: rgb(77, 77, 77);
+}
+
+.select{
+  transition: 0.3s all;
+  border: 2px solid rgb(44, 101, 255);
+  .role-section-name{
+    background-color: rgb(44, 101, 255);
+    transition: 0.3s all;
+  }
+}
+
+@media (max-width: 768px) {
+
+}

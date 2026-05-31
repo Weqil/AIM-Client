@@ -1,0 +1,43 @@
+.abillity-branch{
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  align-items: anchor-center;
+}
+.abillity-branch__name--wrapper{
+ min-width: 300px;
+ max-width: 300px;
+ z-index: 1;
+
+
+  height: 150px;
+  display: flex;
+  .abillity-branch__name{
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    z-index: 1;
+    justify-content: center;
+    height: 100%;
+  }
+  .abillity-branch__name__text{
+    display: inline-block;
+    margin: 0;
+    background-image: url('/assets/images/frames/blood-steel-texture.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    font-family: 'Montserrat';
+    font-weight: 800;
+    font-size: 26px;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+}
+.abillity-branch__abilities{
+  display: flex;
+  padding-top: 2rem;
+  align-items: center;
+  gap: 4rem;
+}

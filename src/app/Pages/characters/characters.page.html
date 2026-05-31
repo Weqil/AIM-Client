@@ -1,0 +1,23 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Персонажи</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="navigateInCreateCharacterPage()" class="new-game-button" color="primary" fill="solid">
+        Создать персонажа
+        <ion-icon slot="end" name="add-circle-outline"></ion-icon>
+    </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Персонажи</ion-title>
+      
+    </ion-toolbar>
+  </ion-header>
+</ion-content>
